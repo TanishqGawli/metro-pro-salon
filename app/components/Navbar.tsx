@@ -30,25 +30,14 @@ export default function Navbar({ setService }: any) {
     return () => document.removeEventListener("mousedown", handleClick);
   }, []);
 
-  // ✅ CATEGORY DATA (MAIN → SUB SERVICES)
   const serviceData: any = {
     "Hair Styling": {
       icon: Scissors,
-      items: [
-        "Hair Cut",
-        "Hair Wash",
-        "Blow Dry",
-        "Hair Straightening",
-      ],
+      items: ["Hair Cut", "Hair Wash", "Blow Dry", "Hair Straightening"],
     },
     "Hair Coloring": {
       icon: Palette,
-      items: [
-        "Global Coloring",
-        "Highlights",
-        "Balayage",
-        "Root Touchup",
-      ],
+      items: ["Global Coloring", "Highlights", "Balayage", "Root Touchup"],
     },
     Facials: {
       icon: Sparkles,
@@ -61,19 +50,11 @@ export default function Navbar({ setService }: any) {
     },
     Makeup: {
       icon: Brush,
-      items: [
-        "Bridal Makeup",
-        "Party Makeup",
-        "HD Makeup",
-      ],
+      items: ["Bridal Makeup", "Party Makeup", "HD Makeup"],
     },
     Spa: {
       icon: Flower2,
-      items: [
-        "Head Massage",
-        "Full Body Spa",
-        "Relax Therapy",
-      ],
+      items: ["Head Massage", "Full Body Spa", "Relax Therapy"],
     },
     Grooming: {
       icon: User,
@@ -115,7 +96,6 @@ export default function Navbar({ setService }: any) {
             <AnimatePresence>
               {showServices && (
                 <>
-                  {/* Overlay */}
                   <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -123,7 +103,6 @@ export default function Navbar({ setService }: any) {
                     className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[9998]"
                   />
 
-                  {/* Mega Menu */}
                   <motion.div
                     initial={{ y: "-100%", opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
@@ -131,7 +110,6 @@ export default function Navbar({ setService }: any) {
                     transition={{ duration: 0.5 }}
                     className="fixed top-0 left-0 w-full h-[70vh] bg-black/95 backdrop-blur-2xl border-b border-white/10 z-[9999] p-8 overflow-y-auto"
                   >
-                    {/* Header */}
                     <div className="flex justify-between items-center mb-6">
                       <h2 className="text-2xl font-semibold text-yellow-500">
                         Our Premium Services
@@ -148,10 +126,8 @@ export default function Navbar({ setService }: any) {
                       </button>
                     </div>
 
-                    {/* ✅ MAIN VIEW */}
                     {!activeCategory ? (
                       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-
                         {Object.keys(serviceData).map((category, i) => {
                           const Icon = serviceData[category].icon;
                           return (
@@ -160,19 +136,16 @@ export default function Navbar({ setService }: any) {
                               onClick={() => setActiveCategory(category)}
                               className="flex flex-col items-center justify-center gap-3 p-6 rounded-xl bg-white/5 hover:bg-white/10 hover:scale-105 transition cursor-pointer group"
                             >
-                              <Icon className="text-yellow-500 group-hover:scale-110 transition" />
+                              <Icon className="text-yellow-500" />
                               <span className="text-yellow-500 font-medium">
                                 {category}
                               </span>
                             </div>
                           );
                         })}
-
                       </div>
                     ) : (
-                      /* ✅ SUB SERVICES VIEW */
                       <div>
-                        {/* Back */}
                         <button
                           onClick={() => setActiveCategory(null)}
                           className="mb-6 text-yellow-500 hover:underline"
@@ -185,7 +158,6 @@ export default function Navbar({ setService }: any) {
                         </h3>
 
                         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-
                           {serviceData[activeCategory].items.map(
                             (item: string, i: number) => (
                               <div
@@ -207,7 +179,6 @@ export default function Navbar({ setService }: any) {
                               </div>
                             )
                           )}
-
                         </div>
                       </div>
                     )}
@@ -231,16 +202,25 @@ export default function Navbar({ setService }: any) {
         </button>
       </div>
 
-      {/* Mobile Menu */}
+      {/* 🔥 MOBILE MENU UPDATED */}
       <AnimatePresence>
         {open && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="flex flex-col items-center gap-4 pb-4 md:hidden"
+            className="flex flex-col items-center gap-4 pb-6 md:hidden"
           >
             <a href="#">Home</a>
+
+            {/* ✅ NEW: Services button for mobile */}
+            <button
+              onClick={() => setShowServices(true)}
+              className="text-yellow-500"
+            >
+              Services
+            </button>
+
             <a href="#booking">Book</a>
           </motion.div>
         )}
