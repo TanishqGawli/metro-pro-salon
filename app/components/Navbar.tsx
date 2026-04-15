@@ -20,7 +20,10 @@ export default function Navbar({ setService }: any) {
 
   useEffect(() => {
     const handleClick = (e: any) => {
-      if (menuRef.current && !menuRef.current.contains(e.target)) {
+      if (
+        menuRef.current &&
+        !menuRef.current.contains(e.target)
+      ) {
         setShowServices(false);
         setActiveCategory(null);
       }
@@ -72,8 +75,8 @@ export default function Navbar({ setService }: any) {
 
   return (
     <nav className="fixed top-0 left-0 w-full z-[9999] bg-black/70 backdrop-blur-xl border-b border-white/10 text-white">
+      
       <div className="flex justify-between items-center px-6 py-4">
-
         <h1 className="text-xl font-bold text-yellow-500 tracking-wide">
           Metro Pro Salon
         </h1>
@@ -84,109 +87,12 @@ export default function Navbar({ setService }: any) {
             Home
           </a>
 
-          {/* SERVICES */}
-          <div className="relative" ref={menuRef}>
-            <button
-              onClick={() => setShowServices(!showServices)}
-              className="hover:text-yellow-500 transition"
-            >
-              Services
-            </button>
-
-            <AnimatePresence>
-              {showServices && (
-                <>
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[9998]"
-                  />
-
-                  <motion.div
-                    initial={{ y: "-100%", opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: "-100%", opacity: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="fixed top-0 left-0 w-full h-[70vh] bg-black/95 backdrop-blur-2xl border-b border-white/10 z-[9999] p-8 overflow-y-auto"
-                  >
-                    <div className="flex justify-between items-center mb-6">
-                      <h2 className="text-2xl font-semibold text-yellow-500">
-                        Our Premium Services
-                      </h2>
-
-                      <button
-                        onClick={() => {
-                          setShowServices(false);
-                          setActiveCategory(null);
-                        }}
-                        className="text-xl hover:text-yellow-500"
-                      >
-                        ✕
-                      </button>
-                    </div>
-
-                    {!activeCategory ? (
-                      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                        {Object.keys(serviceData).map((category, i) => {
-                          const Icon = serviceData[category].icon;
-                          return (
-                            <div
-                              key={i}
-                              onClick={() => setActiveCategory(category)}
-                              className="flex flex-col items-center justify-center gap-3 p-6 rounded-xl bg-white/5 hover:bg-white/10 hover:scale-105 transition cursor-pointer group"
-                            >
-                              <Icon className="text-yellow-500" />
-                              <span className="text-yellow-500 font-medium">
-                                {category}
-                              </span>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    ) : (
-                      <div>
-                        <button
-                          onClick={() => setActiveCategory(null)}
-                          className="mb-6 text-yellow-500 hover:underline"
-                        >
-                          ← Back
-                        </button>
-
-                        <h3 className="text-xl font-semibold text-yellow-500 mb-6">
-                          {activeCategory}
-                        </h3>
-
-                        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                          {serviceData[activeCategory].items.map(
-                            (item: string, i: number) => (
-                              <div
-                                key={i}
-                                onClick={() => {
-                                  setService(item);
-                                  setShowServices(false);
-                                  setActiveCategory(null);
-
-                                  document
-                                    .getElementById("booking")
-                                    ?.scrollIntoView({
-                                      behavior: "smooth",
-                                    });
-                                }}
-                                className="p-4 rounded-lg bg-white/5 hover:bg-white/10 hover:scale-105 transition cursor-pointer"
-                              >
-                                {item}
-                              </div>
-                            )
-                          )}
-                        </div>
-                      </div>
-                    )}
-                  </motion.div>
-                </>
-              )}
-            </AnimatePresence>
-          </div>
+          <button
+            onClick={() => setShowServices(true)}
+            className="hover:text-yellow-500 transition"
+          >
+            Services
+          </button>
 
           <a href="#booking" className="hover:text-yellow-500 transition">
             Book
@@ -202,7 +108,7 @@ export default function Navbar({ setService }: any) {
         </button>
       </div>
 
-      {/* 🔥 MOBILE MENU UPDATED */}
+      {/* Mobile Menu */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -213,9 +119,11 @@ export default function Navbar({ setService }: any) {
           >
             <a href="#">Home</a>
 
-            {/* ✅ NEW: Services button for mobile */}
             <button
-              onClick={() => setShowServices(true)}
+              onClick={() => {
+                setShowServices(true);
+                setOpen(false);
+              }}
               className="text-yellow-500"
             >
               Services
@@ -223,6 +131,106 @@ export default function Navbar({ setService }: any) {
 
             <a href="#booking">Book</a>
           </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* 🔥 GLOBAL SERVICES MENU (WORKS FOR BOTH MOBILE + DESKTOP) */}
+      <AnimatePresence>
+        {showServices && (
+          <>
+            {/* Overlay */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[9998]"
+            />
+
+            {/* Menu */}
+            <motion.div
+              ref={menuRef}
+              initial={{ y: "-100%", opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: "-100%", opacity: 0 }}
+              transition={{ duration: 0.5 }}
+              className="fixed top-0 left-0 w-full h-[80vh] bg-black/95 backdrop-blur-2xl border-b border-white/10 z-[9999] p-8 overflow-y-auto"
+            >
+              {/* Header */}
+              <div className="flex justify-between items-center mb-6">
+                <h2 className="text-2xl font-semibold text-yellow-500">
+                  Our Premium Services
+                </h2>
+
+                <button
+                  onClick={() => {
+                    setShowServices(false);
+                    setActiveCategory(null);
+                  }}
+                  className="text-xl hover:text-yellow-500"
+                >
+                  ✕
+                </button>
+              </div>
+
+              {/* Main */}
+              {!activeCategory ? (
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                  {Object.keys(serviceData).map((category, i) => {
+                    const Icon = serviceData[category].icon;
+                    return (
+                      <div
+                        key={i}
+                        onClick={() => setActiveCategory(category)}
+                        className="flex flex-col items-center justify-center gap-3 p-6 rounded-xl bg-white/5 hover:bg-white/10 hover:scale-105 transition cursor-pointer"
+                      >
+                        <Icon className="text-yellow-500" />
+                        <span className="text-yellow-500 font-medium">
+                          {category}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div>
+                  <button
+                    onClick={() => setActiveCategory(null)}
+                    className="mb-6 text-yellow-500 hover:underline"
+                  >
+                    ← Back
+                  </button>
+
+                  <h3 className="text-xl font-semibold text-yellow-500 mb-6">
+                    {activeCategory}
+                  </h3>
+
+                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    {serviceData[activeCategory].items.map(
+                      (item: string, i: number) => (
+                        <div
+                          key={i}
+                          onClick={() => {
+                            setService(item);
+                            setShowServices(false);
+                            setActiveCategory(null);
+
+                            document
+                              .getElementById("booking")
+                              ?.scrollIntoView({
+                                behavior: "smooth",
+                              });
+                          }}
+                          className="p-4 rounded-lg bg-white/5 hover:bg-white/10 hover:scale-105 transition cursor-pointer"
+                        >
+                          {item}
+                        </div>
+                      )
+                    )}
+                  </div>
+                </div>
+              )}
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </nav>
