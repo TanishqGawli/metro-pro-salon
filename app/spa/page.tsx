@@ -5,7 +5,6 @@ import Navbar from "../components/Navbar";
 export default function Spa() {
   const services = [
     "Head Massage",
-    "Full Body Spa",
     "Relax Therapy"
   ];
 

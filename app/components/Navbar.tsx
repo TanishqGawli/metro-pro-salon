@@ -38,10 +38,18 @@ export default function Navbar({ setService }: any) {
       icon: Scissors,
       items: ["Hair Cut", "Hair Wash", "Blow Dry", "Hair Straightening"],
     },
+
     "Hair Coloring": {
       icon: Palette,
       items: ["Global Coloring", "Highlights", "Balayage", "Root Touchup"],
     },
+
+    // ✅ NEW CATEGORY ADDED
+    "Hair Treatment": {
+      icon: Scissors,
+      items: ["Botox", "Keratin", "Smoothing"],
+    },
+
     Facials: {
       icon: Sparkles,
       items: [
@@ -51,14 +59,17 @@ export default function Navbar({ setService }: any) {
         "Skin Glow Facial",
       ],
     },
+
     Makeup: {
       icon: Brush,
       items: ["Bridal Makeup", "Party Makeup", "HD Makeup"],
     },
+
     Spa: {
       icon: Flower2,
-      items: ["Head Massage", "Full Body Spa", "Relax Therapy"],
+      items: ["Head Massage", "Relax Therapy"],
     },
+
     Grooming: {
       icon: User,
       items: [
@@ -134,7 +145,7 @@ export default function Navbar({ setService }: any) {
         )}
       </AnimatePresence>
 
-      {/* 🔥 GLOBAL SERVICES MENU (WORKS FOR BOTH MOBILE + DESKTOP) */}
+      {/* 🔥 GLOBAL SERVICES MENU */}
       <AnimatePresence>
         {showServices && (
           <>

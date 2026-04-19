@@ -332,6 +332,80 @@ Time: ${time}`;
           </p>
         </div>
       </section>
+      {/* 👑 FOUNDER SECTION */}
+<section className="relative px-6 md:px-20 py-20 overflow-hidden">
+
+  {/* 🖼️ Subtle Background */}
+  <div
+    className="absolute inset-0 bg-cover bg-center opacity-10"
+    style={{
+      backgroundImage:
+        "url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9')",
+    }}
+  ></div>
+
+  {/* Overlay */}
+  <div className="absolute inset-0 bg-black/85"></div>
+
+  {/* Content */}
+  <div className="relative z-10 grid md:grid-cols-2 gap-12 items-center">
+
+    {/* 📸 IMAGE */}
+    <div className="flex justify-center">
+      <img
+        src="/images/ranjith.jpg"
+        alt="Ranjith Ellakanti"
+        className="w-[300px] md:w-[400px] rounded-2xl object-cover shadow-2xl border border-yellow-500/20"
+      />
+    </div>
+
+    {/* ✍️ TEXT */}
+    <div>
+      <h2 className="text-3xl md:text-4xl font-bold text-yellow-500 mb-6">
+        The Mastermind Behind Metro Pro Salon
+      </h2>
+
+      <h3 className="text-xl text-white font-semibold mb-4">
+        Ranjith Ellakanti
+      </h3>
+
+      <div className="space-y-5 text-gray-300 leading-relaxed">
+
+        <p>
+  With a total of 15 years of experience in the professional salon industry,
+  Ranjith Ellakanti is the vision and precision behind Metro Pro Salon.
+  His journey began with a deep passion for transforming not just appearances,
+  but confidence itself. Over the years, he has worked with renowned brands
+  like Jawed Habib’s, Toni & Guy, and Hair Kraft, gaining expertise across
+  diverse styles and techniques. Trained in Chennai and refined through years
+  of hands-on experience, he has mastered the art of blending modern trends
+  with timeless techniques, creating a signature style that reflects elegance
+  and perfection.
+</p>
+
+<p>
+  Ranjith believes that every client deserves a personalized experience.
+  His approach goes beyond routine services — it is about understanding
+  individuality, enhancing natural beauty, and delivering results that
+  feel luxurious yet effortless. His exposure to top-tier salons and
+  continuous learning has shaped his eye for detail and commitment to
+  excellence, which is what truly sets Metro Pro Salon apart.
+</p>
+
+<p>
+  Backed by a team of highly skilled professionals trained under his
+  guidance, the salon stands as a reflection of his standards. Each team
+  member carries forward his vision of precision, creativity, and care.
+  Together, they create an environment where innovation meets comfort,
+  ensuring every client walks out feeling confident, refreshed, and
+  truly valued.
+</p>
+
+      </div>
+    </div>
+
+  </div>
+</section>
       {/* 📞 CONTACT SECTION */}
 <section
   className="relative px-6 py-20"
