@@ -218,7 +218,7 @@ Time: ${time}`;
       </section>
 
       {/* Booking Section */}
-      <section
+<section
   className="relative px-6 py-16 overflow-hidden"
   id="booking"
 >
@@ -244,14 +244,69 @@ Time: ${time}`;
       onSubmit={handleBooking}
       className="max-w-xl mx-auto mt-10 flex flex-col gap-5 bg-white/5 p-8 rounded-2xl border border-white/10 backdrop-blur-xl shadow-xl"
     >
-      {/* Selected Service */}
-      <input
-        type="text"
-        placeholder="Selected Service"
+
+      {/* ✅ SERVICE DROPDOWN (FIXED) */}
+      <select
         value={service}
-        readOnly
+        onChange={(e) => setService(e.target.value)}
         className="p-3 rounded-lg bg-black border border-white/10 text-yellow-500"
-      />
+      >
+        <option value="">Select Service</option>
+
+        <optgroup label="Hair Styling">
+          <option>Hair Styling</option>
+          <option>Hair Cut</option>
+          <option>Hair Wash</option>
+          <option>Blow Dry</option>
+          <option>Hair Straightening</option>
+        </optgroup>
+
+        <optgroup label="Hair Coloring">
+          <option>Hair Colouring</option>
+          <option>Global Colouring</option>
+          <option>Highlights</option>
+          <option>Balayage</option>
+          <option>Root Touchup</option>
+        </optgroup>
+
+        <optgroup label="Hair Treatment">
+          <option>Hair Treatment</option>
+          <option>Hair Spa</option>
+          <option>Keratin</option>
+          <option>Botox</option>
+          <option>Smoothing</option>
+        </optgroup>
+
+        <optgroup label="Facials">
+          <option>Gold Facial</option>
+          <option>Fruit Facial</option>
+          <option>Acne Treatment</option>
+          <option>Skin Glow Facial</option>
+        </optgroup>
+
+        <optgroup label="Makeup">
+          <option>Bridal Makeup</option>
+          <option>Party Makeup</option>
+          <option>HD Makeup</option>
+        </optgroup>
+
+        <optgroup label="Spa">
+          <option>Spa</option>
+          <option>Head Massage</option>
+          <option>Relax Therapy</option>
+        </optgroup>
+
+        <optgroup label="Grooming">
+          <option>Grooming</option>
+          <option>Cleanup</option>
+          <option>Detan</option>
+          <option>Polishing</option>
+          <option>Waxing</option>
+          <option>Pedicure</option>
+          <option>Manicure</option>
+          <option>Eyebrows</option>
+        </optgroup>
+      </select>
 
       <input
         type="text"
