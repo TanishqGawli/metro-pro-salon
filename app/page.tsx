@@ -28,7 +28,7 @@ Phone: ${phone}
 Date: ${date}
 Time: ${time}`;
 
-    const url = `https://wa.me/919912863408?text=${encodeURIComponent(message)}`;
+    const url = `https://wa.me/918341666293?text=${encodeURIComponent(message)}`;
 
     window.open(url, "_blank");
 
@@ -49,7 +49,7 @@ Time: ${time}`;
 
       {/* WhatsApp Button */}
       <a
-        href="https://wa.me/919912863408?text=I%20want%20to%20book%20an%20appointment"
+        href="https://wa.me/918341666293?text=I%20want%20to%20book%20an%20appointment"
         target="_blank"
         className="fixed bottom-5 right-5 bg-green-500 p-4 rounded-full shadow-2xl hover:scale-110 hover:shadow-green-500/50 transition z-50 flex items-center justify-center"
       >
